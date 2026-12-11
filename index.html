@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f4f1ea" />
+  <meta name="description" content="MTS Decor is preparing something beautiful. Sign up to be the first to see our new collection." />
+  <title>Coming Soon — MTS Decor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root { --paper:#f4f1ea; --ink:#252923; --muted:#777a70; --olive:#68715c; --line:#d9d7ce; --white:#fffefa; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; background:var(--paper); color:var(--ink); font-family:'DM Sans',sans-serif; }
+    a { color:inherit; text-decoration:none; }
+    .page { min-height:100vh; display:grid; grid-template-columns:minmax(0, 1.04fr) minmax(400px, .96fr); padding:28px 4.4vw 24px; gap:4vw; }
+    .left { display:flex; flex-direction:column; min-height:calc(100vh - 52px); }
+    .topbar { display:flex; align-items:center; justify-content:space-between; }
+    .brand { display:flex; align-items:center; gap:12px; font-size:13px; font-weight:700; letter-spacing:.19em; }
+    .brand-mark { display:grid; place-items:center; width:35px; height:35px; border:1px solid var(--olive); border-radius:50%; color:var(--olive); font:500 16px 'Playfair Display',serif; letter-spacing:0; }
+    .top-note { font-size:10px; text-transform:uppercase; letter-spacing:.18em; color:var(--muted); }
+    .content { width:min(560px,100%); margin:auto; padding:54px 0 62px; }
+    .eyebrow { display:flex; align-items:center; gap:11px; margin:0 0 22px; color:var(--olive); text-transform:uppercase; letter-spacing:.22em; font-size:10px; font-weight:700; }
+    .eyebrow:before { content:''; width:27px; height:1px; background:var(--olive); }
+    h1 { margin:0; max-width:550px; font:400 clamp(48px,6.15vw,82px)/1.03 'Playfair Display',serif; letter-spacing:-.045em; }
+    h1 em { color:var(--olive); font-weight:400; }
+    .intro { max-width:405px; margin:25px 0 34px; color:#686b62; font-size:14px; line-height:1.85; }
+    .countdown { display:flex; align-items:center; gap:0; margin:0 0 37px; }
+    .unit { min-width:75px; padding-right:22px; }
+    .unit + .unit { padding-left:22px; border-left:1px solid var(--line); }
+    .number { display:block; font:400 31px/1.1 'Playfair Display',serif; font-variant-numeric:tabular-nums; }
+    .label { display:block; margin-top:7px; color:var(--muted); font-size:9px; text-transform:uppercase; letter-spacing:.16em; }
+    .signup-label { display:block; margin-bottom:11px; font-size:11px; font-weight:600; }
+    .signup { display:flex; width:min(440px,100%); border-bottom:1px solid #9b9d93; }
+    .signup input { min-width:0; flex:1; border:0; outline:0; padding:14px 4px; background:transparent; color:var(--ink); font:400 13px 'DM Sans',sans-serif; }
+    .signup input::placeholder { color:#9a9b92; }
+    .signup button { border:0; background:transparent; color:var(--olive); font:700 10px 'DM Sans',sans-serif; letter-spacing:.15em; text-transform:uppercase; cursor:pointer; padding:0 5px 0 18px; transition:color .2s; }
+    .signup button:hover { color:var(--ink); }
+    .form-message { min-height:18px; margin:10px 0 0; color:var(--olive); font-size:11px; }
+    .footer { display:flex; align-items:center; justify-content:space-between; gap:20px; color:var(--muted); font-size:10px; }
+    .socials { display:flex; gap:20px; text-transform:uppercase; letter-spacing:.13em; font-size:9px; }
+    .socials a:hover { color:var(--ink); }
+    .visual { position:relative; min-height:calc(100vh - 52px); overflow:hidden; background:#b9b6a8; }
+    .visual img { position:absolute; width:100%; height:100%; inset:0; object-fit:cover; object-position:center; }
+    .visual:after { content:''; position:absolute; inset:0; background:linear-gradient(180deg,rgba(22,25,19,.03) 48%,rgba(22,25,19,.34)); pointer-events:none; }
+    .image-tag { position:absolute; z-index:1; left:28px; bottom:26px; color:white; font-size:9px; letter-spacing:.2em; text-transform:uppercase; }
+    .image-tag span { display:block; margin-top:8px; font:400 20px 'Playfair Display',serif; letter-spacing:0; text-transform:none; }
+    .stamp { position:absolute; z-index:1; top:25px; right:25px; width:84px; height:84px; display:grid; place-items:center; border-radius:50%; background:var(--paper); color:var(--olive); text-align:center; font-size:8px; line-height:1.55; letter-spacing:.13em; text-transform:uppercase; transform:rotate(8deg); }
+    @media(max-width:850px) { .page { grid-template-columns:1fr; padding:22px 6vw; gap:34px; } .left { min-height:unset; } .content { margin:70px auto 40px; padding:0; } h1 { font-size:clamp(53px,11vw,78px); } .visual { min-height:58vh; } .top-note { font-size:9px; } .footer { padding-top:5px; } }
+    @media(max-width:480px) { .page { padding:18px 22px; gap:28px; } .top-note { letter-spacing:.1em; } .content { margin:66px auto 28px; } h1 { font-size:53px; } .intro { font-size:13px; } .unit { min-width:66px; padding-right:15px; } .unit + .unit { padding-left:15px; } .number { font-size:28px; } .visual { min-height:52vh; } .footer { align-items:flex-start; flex-direction:column; gap:15px; } }
+    @media(prefers-reduced-motion:reduce) { *,*:before,*:after { scroll-behavior:auto !important; transition:none !important; } }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="left" aria-label="MTS Decor launch information">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="MTS Decor home"><span class="brand-mark">M</span><span>MTS DECOR</span></a>
+        <span class="top-note">Thoughtful spaces, coming soon</span>
+      </header>
+      <div class="content">
+        <p class="eyebrow">A new chapter in living</p>
+        <h1>Make room<br />for <em>beautiful.</em></h1>
+        <p class="intro">We’re putting the finishing touches on a more considered way to make a house feel like home. Our new MTS Decor experience is almost here.</p>
+        <div class="countdown" aria-label="Countdown to launch">
+          <div class="unit"><span class="number" id="days">00</span><span class="label">Days</span></div>
+          <div class="unit"><span class="number" id="hours">00</span><span class="label">Hours</span></div>
+          <div class="unit"><span class="number" id="minutes">00</span><span class="label">Minutes</span></div>
+          <div class="unit"><span class="number" id="seconds">00</span><span class="label">Seconds</span></div>
+        </div>
+        <form class="signup" id="signup-form">
+          <label class="signup-label" for="email" style="position:absolute;clip:rect(0,0,0,0)">Your email address</label>
+          <input id="email" type="email" placeholder="Your email address" autocomplete="email" required />
+          <button type="submit">Notify me <span aria-hidden="true">↗</span></button>
+        </form>
+        <p class="form-message" id="form-message" aria-live="polite">Be first to know when we open our doors.</p>
+      </div>
+      <footer class="footer">
+        <span>© <span id="year"></span> MTS Decor</span>
+        <nav class="socials" aria-label="Social links"><a href="https://instagram.com" target="_blank" rel="noreferrer">Instagram</a><a href="mailto:hello@mtsdecor.com">Get in touch</a></nav>
+      </footer>
+    </section>
+    <section class="visual" aria-label="Warm, considered living room interior">
+      <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1400&q=85" alt="Sunlit living room with a sculptural sofa, warm wood and natural textures" />
+      <div class="stamp">A little more<br />beautiful<br />every day</div>
+      <div class="image-tag">The art of feeling at home<span>Spaces with soul.</span></div>
+    </section>
+  </main>
+  <script>
+    // Update this date to your planned launch. The page stays useful if the date passes.
+    const launchDate = new Date('2027-01-31T00:00:00+05:30').getTime();
+    const pad = value => String(value).padStart(2, '0');
+    function updateCountdown() {
+      const remaining = Math.max(0, launchDate - Date.now());
+      document.getElementById('days').textContent = pad(Math.floor(remaining / 86400000));
+      document.getElementById('hours').textContent = pad(Math.floor(remaining / 3600000) % 24);
+      document.getElementById('minutes').textContent = pad(Math.floor(remaining / 60000) % 60);
+      document.getElementById('seconds').textContent = pad(Math.floor(remaining / 1000) % 60);
+    }
+    document.getElementById('year').textContent = new Date().getFullYear();
+    updateCountdown(); setInterval(updateCountdown, 1000);
+    document.getElementById('signup-form').addEventListener('submit', event => {
+      event.preventDefault();
+      const email = document.getElementById('email');
+      if (!email.checkValidity()) { email.reportValidity(); return; }
+      document.getElementById('form-message').textContent = 'Thank you — you’re on the list. We’ll be in touch soon.';
+      email.value = '';
+    });
+  </script>
+</body>
+</html>
